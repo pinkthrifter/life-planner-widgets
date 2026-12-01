@@ -362,7 +362,7 @@ const today=()=>dkey(new Date());
 const gbp=n=>'£'+n.toLocaleString('en-GB',{maximumFractionDigits:n%1?2:0,minimumFractionDigits:n%1?2:0});
 
 /* single-widget mode for Notion embeds: #greeting, #countdowns ... */
-function route(){const h=location.hash.slice(1);const el=h&&$('w-'+h);document.body.classList.toggle('single',!!el);document.querySelectorAll('.w').forEach(w=>w.classList.toggle('on',w===el))}
+function route(){const h=new URLSearchParams(location.search).get('w')||location.hash.slice(1);const el=h&&$('w-'+h);document.body.classList.toggle('single',!!el);document.querySelectorAll('.w').forEach(w=>w.classList.toggle('on',w===el))}
 route();addEventListener('hashchange',route);
 
 /* greeting */
