@@ -90,13 +90,78 @@ input[type=number]{width:6.5em}
 .log li{display:flex;justify-content:space-between;border-top:1px solid var(--line);padding:5px 0}
 @media(max-width:400px){.jarbox{grid-template-columns:90px 1fr}.jarbox svg{width:90px;height:115px}.timer{grid-template-columns:1fr;justify-items:center}}
 @media(prefers-reduced-motion:reduce){.fill{transition:none}}
+/* vinted ring */
+.ringbox{display:grid;grid-template-columns:150px 1fr;gap:18px;align-items:center}
+.ringbox svg{width:150px;height:150px}
+.rt{font-family:Fraunces,serif;font-size:26px;fill:var(--bur)}
+.rs{font-size:12px;fill:var(--brown)}
+/* checklist */
+.chk{list-style:none;margin:0;padding:0}
+.chk li{display:flex;align-items:center;gap:10px;padding:6px 0;border-top:1px solid var(--line)}
+.chk li:first-child{border-top:0}
+.chk input{width:22px;height:22px;accent-color:#340505;flex:none}
+.chk label{flex:1}
+.chk li.done label{text-decoration:line-through;color:var(--soft)}
+.chk .x{background:none;border:0;color:var(--soft);cursor:pointer;font-size:18px;padding:0 6px;min-height:32px}
+.bar{height:10px;border-radius:999px;background:var(--pink);border:1.5px solid var(--bur);overflow:hidden;margin:10px 0}
+.bar i{display:block;height:100%;background:var(--bur)}
+.addrow{display:flex;gap:8px;margin-top:10px}
+.addrow input{flex:1;font-size:16px;border:1.5px solid var(--line);border-radius:10px;padding:8px 10px;min-height:42px;background:#fff}
+/* outfit */
+.ofit{aspect-ratio:3/4;max-height:340px;margin:0 auto 12px;border-radius:14px;background:var(--pink);border:1.5px dashed var(--bur);display:grid;place-items:center;overflow:hidden;text-align:center;color:var(--brown);padding:12px}
+.ofit img{width:100%;height:100%;object-fit:cover;display:block}
+.ofit.has{padding:0;border-style:solid}
+.filebtn{position:relative;overflow:hidden}
+.filebtn input{position:absolute;inset:0;opacity:0;cursor:pointer}
+/* soup */
+.bowl{display:grid;grid-template-columns:110px 1fr;gap:16px;align-items:center}
+.bowl svg{width:110px;height:90px}
+.soupname{font-family:Fraunces,serif;font-size:clamp(24px,5vw,30px);line-height:1.1}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.tag{background:var(--pink);border-radius:999px;padding:4px 4px 4px 12px;font-size:13px;display:flex;align-items:center;gap:2px}
+.tag button{background:none;border:0;color:var(--soft);cursor:pointer;font-size:16px;min-height:28px;padding:0 6px}
+/* books */
+.shelf{display:flex;align-items:flex-end;gap:5px;height:130px;padding:0 8px;border-bottom:8px solid var(--brown);border-radius:2px}
+.spine{flex:1;border-radius:3px 3px 0 0;display:flex;align-items:center;justify-content:center;color:var(--pink);font-size:11px;writing-mode:vertical-rl;transform:rotate(180deg);overflow:hidden;padding:4px 0;white-space:nowrap;text-overflow:ellipsis}
+.spine.empty{background:transparent;border:1.5px dashed var(--line);color:var(--soft)}
+.blist{margin:10px 0 0;padding:0;list-style:none;font-size:14px;color:var(--brown)}
+.blist li{display:flex;justify-content:space-between;gap:8px;border-top:1px solid var(--line);padding:4px 0}
+/* plaits */
+.pl{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.plb{background:var(--pink);border:1.5px solid var(--bur);border-radius:16px;padding:14px;cursor:pointer;text-align:left;min-height:90px}
+.plb b{display:block;font-family:Fraunces,serif;font-size:20px;font-weight:500}
+.plb span{font-size:13px;color:var(--brown)}
+.plb:active{background:var(--pink2)}
+.days{display:grid;grid-template-columns:repeat(14,1fr);gap:4px;margin-top:14px}
+.days i{aspect-ratio:1;border-radius:50%;border:1.5px solid var(--line);background:#fff}
+.days i.d{background:var(--brown);border-color:var(--brown)}
+.days i.f{background:var(--bur);border-color:var(--bur)}
+.days i.b{background:linear-gradient(90deg,var(--bur) 50%,var(--brown) 50%);border-color:var(--bur)}
+/* kids */
+.kbig{display:flex;align-items:baseline;gap:10px}
+.kbig .n{font-family:Fraunces,serif;font-size:clamp(52px,12vw,72px);line-height:1;color:var(--bur)}
+.knext{list-style:none;margin:12px 0 0;padding:0}
+.knext li{display:flex;justify-content:space-between;border-top:1px solid var(--line);padding:6px 0;font-size:14px;color:var(--brown)}
+/* mood */
+.moods{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.mb{border:1.5px solid var(--bur);border-radius:999px;padding:6px 12px;min-height:38px;cursor:pointer;display:flex;align-items:center;gap:6px;background:#fff;font-size:14px}
+.mb i{width:14px;height:14px;border-radius:50%;display:inline-block}
+.mb[aria-pressed=true]{background:var(--bur);color:var(--pink)}
+.ygrid{display:grid;grid-template-columns:repeat(53,1fr);grid-auto-flow:column;grid-template-rows:repeat(7,1fr);gap:2px}
+.ygrid i{aspect-ratio:1;border-radius:2px;background:#f3e3ea}
+.ygrid i.t{outline:1.5px solid var(--bur)}
+.ygrid i.o{visibility:hidden}
+.legend{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px;font-size:12px;color:var(--brown)}
+.legend span{display:flex;align-items:center;gap:4px}
+.legend i{width:10px;height:10px;border-radius:2px;display:inline-block}
+@media(max-width:400px){.ringbox{grid-template-columns:1fr;justify-items:center}.bowl{grid-template-columns:80px 1fr}.bowl svg{width:80px}}
 </style>
 </head><body>
 
 <div class="wrap">
   <div class="intro">
     <h1>Life Planner widgets</h1>
-    <p>Eight little widgets for Laura's Life Planner. Each one is embedded on its own in Notion; taps are remembered on the device you use.</p>
+    <p>Sixteen little widgets for Laura's Life Planner. Each one is embedded on its own in Notion; taps are remembered on the device you use.</p>
   </div>
   <div class="grid">
 
@@ -187,6 +252,100 @@ input[type=number]{width:6.5em}
       <div class="ends"><span>11st</span><span id="wt-pct">0% of the way</span><span>10st</span></div>
       <form class="row" id="wt-form" style="margin-top:12px"><input type="number" id="wt-st" inputmode="numeric" min="6" max="20" placeholder="st" aria-label="Stone" style="width:4.5em"><input type="number" id="wt-lb" inputmode="decimal" min="0" max="13.9" step="0.1" placeholder="lb" aria-label="Pounds" style="width:4.5em"><button class="btn sm">Log</button></form>
       <ul class="log" id="wt-log"></ul>
+    </div>
+  </section>
+
+  <section class="w" id="w-vinted">
+    <div class="tab"><h2>Vinted this month</h2><small id="v-month">December</small></div>
+    <div class="body ringbox">
+      <svg viewBox="0 0 150 150" aria-hidden="true">
+        <circle cx="75" cy="75" r="62" fill="none" stroke="#FFEDF5" stroke-width="14"/>
+        <circle id="v-ring" cx="75" cy="75" r="62" fill="none" stroke="#340505" stroke-width="14" stroke-linecap="round" transform="rotate(-90 75 75)" stroke-dasharray="389.6" stroke-dashoffset="389.6"/>
+        <text x="75" y="76" text-anchor="middle" class="rt" id="v-amt">£0</text>
+        <text x="75" y="96" text-anchor="middle" class="rs" id="v-of">of £2,000</text>
+      </svg>
+      <div>
+        <div class="muted" id="v-stats">No sales logged yet</div>
+        <form class="row" id="v-form" style="margin-top:10px"><label for="v-in" class="muted">Sold for £</label><input type="number" id="v-in" inputmode="decimal" step="0.01" placeholder="12"><button class="btn sm">Add sale</button></form>
+        <div class="row" style="margin-top:8px"><button class="linkish" id="v-undo" type="button">Undo last</button></div>
+        <div class="muted" style="margin-top:8px">Starts fresh each month.</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="w" id="w-boxingday">
+    <div class="tab"><h2>Boxing Day buffet</h2><small id="bd-days">25 days</small></div>
+    <div class="body">
+      <div class="muted" id="bd-sum">0 of 0 done · 12 guests, all day</div>
+      <div class="bar"><i id="bd-bar" style="width:0%"></i></div>
+      <ul class="chk" id="bd-list"></ul>
+      <form class="addrow" id="bd-form"><input id="bd-in" placeholder="Add a job" aria-label="Add a job"><button class="btn sm">Add</button></form>
+    </div>
+  </section>
+
+  <section class="w" id="w-outfit">
+    <div class="tab"><h2>Outfit picker</h2><small id="o-count">0 photos</small></div>
+    <div class="body">
+      <div class="ofit" id="o-box">Add photos of outfits you love, then tap Shuffle for today's pick.</div>
+      <div class="row" style="justify-content:space-between">
+        <button class="btn" id="o-shuf">Shuffle</button>
+        <span class="row"><span class="btn ghost sm filebtn">Add photos<input type="file" id="o-file" accept="image/*" multiple></span><button class="linkish" id="o-del" type="button">Remove this one</button></span>
+      </div>
+    </div>
+  </section>
+
+  <section class="w" id="w-soup">
+    <div class="tab"><h2>Soup of the week</h2><small id="sp-wk">week 49</small></div>
+    <div class="body">
+      <div class="bowl">
+        <svg viewBox="0 0 110 90" aria-hidden="true"><path d="M30 22 q-6 -8 0 -16 M50 20 q-6 -8 0 -16 M70 22 q-6 -8 0 -16" stroke="#b98a63" stroke-width="3" fill="none" stroke-linecap="round"/><ellipse cx="55" cy="40" rx="48" ry="9" fill="#5F3919"/><path d="M7 40 a48 44 0 0 0 96 0 z" fill="#340505"/><path d="M18 48 a40 30 0 0 0 30 22" stroke="#fff" stroke-width="3" fill="none" opacity=".35" stroke-linecap="round"/><rect x="40" y="82" width="30" height="6" rx="3" fill="#5F3919"/></svg>
+        <div><div class="muted">This week's pick</div><div class="soupname" id="sp-name">Roasted tomato</div><div class="row" style="margin-top:10px"><button class="btn sm" id="sp-shuf">Pick another</button></div></div>
+      </div>
+      <details style="margin-top:12px"><summary class="muted" style="cursor:pointer">Edit my soups</summary>
+        <div class="tags" id="sp-tags"></div>
+        <form class="addrow" id="sp-form"><input id="sp-in" placeholder="Add a soup" aria-label="Add a soup"><button class="btn sm">Add</button></form>
+      </details>
+    </div>
+  </section>
+
+  <section class="w" id="w-books">
+    <div class="tab"><h2>My bookshelf</h2><small id="b-yr">2027 · one a month</small></div>
+    <div class="body">
+      <div class="shelf" id="b-shelf"></div>
+      <div class="muted" id="b-sum" style="margin-top:8px">0 of 12 read</div>
+      <form class="addrow" id="b-form"><input id="b-in" placeholder="Finished a book? Add its title" aria-label="Book title"><button class="btn sm">Add</button></form>
+      <ul class="blist" id="b-list"></ul>
+    </div>
+  </section>
+
+  <section class="w" id="w-plaits">
+    <div class="tab"><h2>Plaits practice</h2><small>last 2 weeks</small></div>
+    <div class="body">
+      <div class="pl">
+        <button class="plb" data-p="french"><b>French</b><span id="p-french">Tap after a practice</span></button>
+        <button class="plb" data-p="dutch"><b>Dutch</b><span id="p-dutch">Tap after a practice</span></button>
+      </div>
+      <div class="days" id="p-days"></div>
+      <div class="row" style="justify-content:space-between;margin-top:8px"><span class="legend"><span><i style="background:#340505"></i>French</span><span><i style="background:#5F3919"></i>Dutch</span></span><button class="linkish" id="p-undo">Undo today</button></div>
+    </div>
+  </section>
+
+  <section class="w" id="w-kids">
+    <div class="tab"><h2>Kids' weekend</h2><small>George and Ava</small></div>
+    <div class="body">
+      <div class="kbig"><span class="n" id="k-n">11</span><span id="k-lbl">days to go</span></div>
+      <div id="k-date" style="color:var(--brown)">Saturday 12 December</div>
+      <ul class="knext" id="k-next"></ul>
+    </div>
+  </section>
+
+  <section class="w" id="w-mood">
+    <div class="tab"><h2>Mood check-in</h2><small id="m-yr">2026</small></div>
+    <div class="body">
+      <div class="muted" id="m-q" style="margin-bottom:8px">How's today feeling?</div>
+      <div class="moods" id="m-btns"></div>
+      <div class="ygrid" id="m-grid" aria-label="Year of moods"></div>
+      <div class="legend" id="m-leg"></div>
     </div>
   </section>
 
@@ -305,6 +464,90 @@ $('wt-form').onsubmit=e=>{e.preventDefault();const st=parseFloat($('wt-st').valu
   const log=store.get('weight',[]);log.push({d:today(),lb:Math.round(tot*10)/10});store.set('weight',log.slice(-60));$('wt-st').value='';$('wt-lb').value='';drawW()};
 $('wt-log').onclick=e=>{if(e.target.id==='wt-undo'){const l=store.get('weight',[]);l.pop();store.set('weight',l);drawW()}};
 drawW();
+/* vinted */
+function drawV(){const k='vinted-'+month(),l=store.get(k,[]),sum=l.reduce((a,b)=>a+b,0),p=Math.min(1,sum/2000);
+  $('v-month').textContent=new Date().toLocaleDateString('en-GB',{month:'long'});
+  $('v-amt').textContent=gbp(Math.round(sum));$('v-ring').setAttribute('stroke-dashoffset',389.6*(1-p));
+  $('v-stats').textContent=l.length?`${l.length} ${l.length===1?'sale':'sales'} · average ${gbp(Math.round(sum/l.length*100)/100)} · ${sum>=2000?'goal reached':gbp(Math.round(2000-sum))+' to go'}`:'No sales logged yet this month'}
+$('v-form').onsubmit=e=>{e.preventDefault();const v=parseFloat($('v-in').value);if(!(v>0))return;const k='vinted-'+month(),l=store.get(k,[]);l.push(Math.round(v*100)/100);store.set(k,l);$('v-in').value='';drawV()};
+$('v-undo').onclick=()=>{const k='vinted-'+month(),l=store.get(k,[]);l.pop();store.set(k,l);drawV()};
+drawV();
+
+/* boxing day */
+const BD0=['Plan the buffet menu','Write the shopping list','Order the ham or turkey crown','Buy drinks and mixers','Count plates, cups and cutlery for 12','Borrow extra chairs','Freeze ice','Clear fridge space','Make anything that freezes','Quick tidy of the living room','Set up the buffet table','Prep salads and platters on the day'];
+function bdItems(){return store.get('bd-items',BD0.map(t=>({t,d:false})))}
+function drawBD(){const it=bdItems(),done=it.filter(x=>x.d).length,days=Math.round((new Date('2026-12-26')-new Date(today()))/864e5);
+  $('bd-days').textContent=days>1?days+' days':days===1?'tomorrow':days===0?'today':'done';
+  $('bd-sum').textContent=`${done} of ${it.length} done · 12 guests, all day`;$('bd-bar').style.width=(it.length?done/it.length*100:0)+'%';
+  $('bd-list').innerHTML=it.map((x,i)=>`<li class="${x.d?'done':''}"><input type="checkbox" id="bd${i}" data-i="${i}" ${x.d?'checked':''}><label for="bd${i}"></label><button class="x" data-del="${i}" aria-label="Remove">×</button></li>`).join('');
+  it.forEach((x,i)=>{$('bd-list').children[i].querySelector('label').textContent=x.t})}
+$('bd-list').onchange=e=>{const i=e.target.dataset.i;if(i==null)return;const it=bdItems();it[i].d=e.target.checked;store.set('bd-items',it);drawBD()};
+$('bd-list').onclick=e=>{const i=e.target.dataset.del;if(i==null)return;const it=bdItems();it.splice(i,1);store.set('bd-items',it);drawBD()};
+$('bd-form').onsubmit=e=>{e.preventDefault();const t=$('bd-in').value.trim();if(!t)return;const it=bdItems();it.push({t,d:false});store.set('bd-items',it);$('bd-in').value='';drawBD()};
+drawBD();
+
+/* outfit picker: photos shrunk and kept on this device */
+let oi=store.get('o-cur',0);
+function drawO(){const ph=store.get('outfits',[]),b=$('o-box');$('o-count').textContent=ph.length+(ph.length===1?' photo':' photos');
+  if(!ph.length){b.className='ofit';b.textContent='Add photos of outfits you love, then tap Shuffle for today\'s pick.';$('o-del').hidden=true;return}
+  oi=oi%ph.length;b.className='ofit has';b.innerHTML='';const im=new Image();im.alt='Outfit';im.src=ph[oi];b.appendChild(im);$('o-del').hidden=false}
+function shrink(f){return new Promise(res=>{const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const s=Math.min(1,480/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=im.width*s;c.height=im.height*s;c.getContext('2d').drawImage(im,0,0,c.width,c.height);res(c.toDataURL('image/jpeg',.72))};im.onerror=()=>res(null);im.src=r.result};r.readAsDataURL(f)})}
+$('o-file').onchange=async e=>{const ph=store.get('outfits',[]);for(const f of e.target.files){const d=await shrink(f);if(d)ph.push(d)}
+  try{localStorage.setItem('lp-outfits',JSON.stringify(ph))}catch(err){$('o-count').textContent='Storage full: remove a few first'}oi=ph.length-1;store.set('o-cur',oi);e.target.value='';drawO()};
+$('o-shuf').onclick=()=>{const n=store.get('outfits',[]).length;if(n>1){let j;do{j=Math.floor(Math.random()*n)}while(j===oi);oi=j}store.set('o-cur',oi);drawO()};
+$('o-del').onclick=()=>{const ph=store.get('outfits',[]);ph.splice(oi,1);store.set('outfits',ph);oi=0;store.set('o-cur',0);drawO()};
+drawO();
+
+/* soup */
+const SP0=['Roasted tomato and red pepper','Butternut squash','Carrot and coriander','Spiced lentil','Chicken noodle','Minestrone','Pea and ham','Broccoli and stilton','French onion','Thai chicken curry soup','Leek and cauliflower','Mushroom'];
+const wkno=d=>{const t=new Date(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate()));const n=t.getUTCDay()||7;t.setUTCDate(t.getUTCDate()+4-n);return Math.ceil(((t-new Date(Date.UTC(t.getUTCFullYear(),0,1)))/864e5+1)/7)};
+function drawSp(){const l=store.get('soups',SP0),w=wkno(new Date()),pick=store.get('soup-pick',null);
+  $('sp-wk').textContent='week '+w;const name=pick&&pick.w===w&&l.includes(pick.s)?pick.s:l[w%Math.max(1,l.length)]||'Add a soup below';$('sp-name').textContent=name;
+  $('sp-tags').innerHTML=l.map((s,i)=>`<span class="tag"><span></span><button data-i="${i}" aria-label="Remove">×</button></span>`).join('');
+  [...$('sp-tags').children].forEach((el,i)=>el.firstChild.textContent=l[i])}
+$('sp-shuf').onclick=()=>{const l=store.get('soups',SP0),cur=$('sp-name').textContent;if(l.length<2)return;let s;do{s=l[Math.floor(Math.random()*l.length)]}while(s===cur);store.set('soup-pick',{w:wkno(new Date()),s});drawSp()};
+$('sp-tags').onclick=e=>{const i=e.target.dataset.i;if(i==null)return;const l=store.get('soups',SP0);l.splice(i,1);store.set('soups',l);drawSp()};
+$('sp-form').onsubmit=e=>{e.preventDefault();const t=$('sp-in').value.trim();if(!t)return;const l=store.get('soups',SP0);l.push(t);store.set('soups',l);$('sp-in').value='';drawSp()};
+drawSp();
+
+/* books */
+const SPC=['#340505','#5F3919','#7a2e2e','#b98a63','#8c4a5a','#4a2510'];
+function drawB(){const l=store.get('books',[]),yr=new Date().getFullYear()<2027?2027:new Date().getFullYear(),mine=l.filter(b=>b.y===yr||(yr===2027&&b.y<2027));
+  $('b-yr').textContent=yr+' · one a month';$('b-sum').textContent=`${mine.length} of 12 read`+(mine.length>=12?'. Shelf full, well done.':'');
+  $('b-shelf').innerHTML=Array.from({length:Math.max(12,mine.length)},(_,i)=>{const b=mine[i];return b?`<div class="spine" style="background:${SPC[i%SPC.length]};height:${78+((i*37)%30)}%"></div>`:`<div class="spine empty" style="height:${70+((i*29)%25)}%"></div>`}).join('');
+  [...$('b-shelf').children].forEach((el,i)=>{if(mine[i])el.textContent=mine[i].t});
+  $('b-list').innerHTML=mine.slice(-3).reverse().map(()=>`<li><span></span><span></span></li>`).join('');
+  [...$('b-list').children].forEach((el,i)=>{const b=mine.slice(-3).reverse()[i];el.children[0].textContent=b.t;el.children[1].textContent=new Date(b.d).toLocaleDateString('en-GB',{month:'short'})})}
+$('b-form').onsubmit=e=>{e.preventDefault();const t=$('b-in').value.trim();if(!t)return;const l=store.get('books',[]);l.push({t,d:today(),y:new Date().getFullYear()});store.set('books',l);$('b-in').value='';drawB()};
+drawB();
+
+/* plaits */
+function drawP(){const d=store.get('plaits',{}),t=today();
+  ['french','dutch'].forEach(p=>{const all=Object.keys(d).filter(k=>d[k].includes(p)).sort();$('p-'+p).textContent=all.length?`${all.length} ${all.length===1?'practice':'practices'}`+(all.includes(t)?' · done today':''):'Tap after a practice'});
+  const days=[];for(let i=13;i>=0;i--){const x=new Date();x.setDate(x.getDate()-i);days.push(dkey(x))}
+  $('p-days').innerHTML=days.map(k=>{const v=d[k]||[],c=v.length===2?'b':v.includes('french')?'f':v.includes('dutch')?'d':'';return `<i class="${c}" title="${k}"></i>`}).join('')}
+document.querySelectorAll('.plb').forEach(b=>b.onclick=()=>{const d=store.get('plaits',{}),t=today(),l=d[t]||[];if(!l.includes(b.dataset.p))l.push(b.dataset.p);d[t]=l;store.set('plaits',d);drawP()});
+$('p-undo').onclick=()=>{const d=store.get('plaits',{});delete d[today()];store.set('plaits',d);drawP()};
+drawP();
+
+/* kids weekends: Sat 12 Dec 2026, then every 14 days */
+function drawK(){const base=new Date('2026-12-12T00:00:00'),t=new Date(today()+'T00:00:00');let n=base;while(n<t&&Math.round((t-n)/864e5)>1)n=new Date(n.getTime()+14*864e5);
+  const days=Math.round((n-t)/864e5),fmt=d=>d.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'});
+  $('k-n').textContent=days<=0?'Now':days;$('k-lbl').textContent=days<=0?'kids are here this weekend':days===1?'sleep to go':'days to go';
+  $('k-date').textContent=fmt(n);
+  $('k-next').innerHTML=[1,2,3].map(i=>{const d=new Date(n.getTime()+i*14*864e5);return `<li><span>${fmt(d)}</span><span>${Math.round((d-t)/864e5)} days</span></li>`}).join('')}
+drawK();
+
+/* mood */
+const MOODS=[{k:5,l:'Bright',c:'#340505'},{k:4,l:'Good',c:'#8c3a4a'},{k:3,l:'Okay',c:'#d9879f'},{k:2,l:'Low',c:'#b98a63'},{k:1,l:'Tough',c:'#5F3919'}];
+function drawM(){const d=store.get('moods',{}),t=today(),cur=d[t],yr=new Date().getFullYear();$('m-yr').textContent=yr;
+  $('m-btns').innerHTML=MOODS.map(m=>`<button class="mb" data-k="${m.k}" aria-pressed="${cur===m.k}"><i style="background:${m.c}"></i>${m.l}</button>`).join('');
+  $('m-q').textContent=cur?'Logged for today. Tap again to change it.':"How's today feeling?";
+  const s=new Date(yr,0,1),off=(s.getDay()+6)%7,cells=[];for(let i=0;i<off;i++)cells.push('<i class="o"></i>');
+  for(let x=new Date(s);x.getFullYear()===yr;x.setDate(x.getDate()+1)){const k=dkey(x),m=MOODS.find(m=>m.k===d[k]);cells.push(`<i class="${k===t?'t':''}"${m?` style="background:${m.c}"`:''}></i>`)}
+  $('m-grid').innerHTML=cells.join('');$('m-leg').innerHTML=MOODS.map(m=>`<span><i style="background:${m.c}"></i>${m.l}</span>`).join('')}
+$('m-btns').onclick=e=>{const b=e.target.closest('.mb');if(!b)return;const d=store.get('moods',{}),k=+b.dataset.k;d[today()]=d[today()]===k?undefined:k;if(d[today()]===undefined)delete d[today()];store.set('moods',d);drawM()};
+drawM();
 }
 </script>
 </body></html>
