@@ -1,0 +1,310 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>[hidden]{display:none!important}</style>
+<title>Life Planner Widgets</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday, calm and warm, low pressure
+   IDEA a set of little paper cards from a personal planner, each with a burgundy header tab
+   PICTURE each widget's live object drawn large: jar, glasses, timer ring, dots, bar
+   COLOUR baby pink ground #FFEDF5, burgundy #340505 ink and tabs, brown #5F3919 support, white cards
+   TYPE Fraunces display + DM Sans text
+   LAYOUT gallery of cards when opened plain; one card fills the frame when opened with #name (for Notion embeds) */
+:root{color-scheme:light;--pink:#FFEDF5;--pink2:#f7d6e4;--bur:#340505;--bur2:#5a1414;--brown:#5F3919;--tan:#b98a63;--card:#fffafc;--line:#ecc9d8;--soft:#8a6a6a}
+*{box-sizing:border-box;min-width:0}
+html,body{background:var(--pink);color:var(--bur);margin:0}
+body{font:15px/1.5 "DM Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,.disp{font-family:Fraunces,Georgia,serif;font-weight:700;letter-spacing:-.02em;line-height:1.08;margin:0}
+button,input{font:inherit;color:inherit}
+.wrap{padding-block:20px;padding-left:max(4vw,16px,env(safe-area-inset-left,0px));padding-right:max(4vw,16px,env(safe-area-inset-right,0px));max-width:1240px;margin:0 auto}
+.intro h1{font-size:clamp(30px,5vw,44px)}
+.intro p{color:var(--brown);margin:.4em 0 1.2em;max-width:60ch}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:18px;align-items:start}
+.w{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.tab{background:var(--bur);color:var(--pink);padding:10px 16px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.tab h2{font-size:18px;font-weight:500}
+.tab small{color:#f3c9d8;font-size:13px;white-space:nowrap}
+.body{padding:16px}
+.single .intro,.single .w:not(.on){display:none}
+.single .wrap{padding:8px;max-width:none}
+.single .grid{display:block}
+.btn{background:var(--bur);color:var(--pink);border:0;border-radius:999px;padding:10px 18px;min-height:44px;cursor:pointer;font-weight:500}
+.btn:active{transform:scale(.97)}
+.btn.ghost{background:transparent;color:var(--bur);border:1.5px solid var(--bur)}
+.btn.sm{padding:6px 12px;min-height:36px;font-size:14px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.muted{color:var(--soft);font-size:13px}
+input[type=number],input[type=date]{font-size:16px;border:1.5px solid var(--line);border-radius:10px;padding:8px 10px;background:#fff;min-height:42px}
+input[type=number]{width:6.5em}
+/* greeting */
+.greet .disp{font-size:clamp(28px,6vw,40px)}
+.clock{font-family:Fraunces,serif;font-size:clamp(40px,10vw,64px);color:var(--bur);font-variant-numeric:tabular-nums;line-height:1}
+.greet .meta{display:flex;justify-content:space-between;align-items:end;gap:12px;flex-wrap:wrap;margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}
+.wx{text-align:right;color:var(--brown)}
+.wx b{font-family:Fraunces,serif;font-size:28px;color:var(--bur);font-weight:500}
+/* countdown */
+.cd{display:grid;gap:10px}
+.cdi{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;align-items:center;padding:10px 12px;border-radius:14px;background:var(--pink)}
+.cdi .n{grid-row:span 2;font-family:Fraunces,serif;font-size:38px;line-height:1;color:var(--bur);min-width:2.2ch;text-align:center;font-variant-numeric:tabular-nums}
+.cdi .n small{display:block;font:500 12px "DM Sans",sans-serif;color:var(--brown)}
+.cdi b{font-weight:700}
+.cdi .d{color:var(--brown);font-size:13px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.cdi input{min-height:36px;padding:4px 8px;font-size:16px}
+.linkish{background:none;border:0;padding:0;color:var(--bur);text-decoration:underline;cursor:pointer;font-size:13px}
+/* affirmation */
+.aff{background:var(--bur);color:var(--pink);padding:28px 22px;text-align:left}
+.aff q{display:block;font-family:Fraunces,serif;font-size:clamp(22px,4.5vw,30px);line-height:1.2;quotes:none}
+.aff .row{margin-top:18px;justify-content:space-between}
+.aff .btn{background:var(--pink);color:var(--bur)}
+.aff .muted{color:#f3c9d8}
+/* jar */
+.jarbox{display:grid;grid-template-columns:120px 1fr;gap:16px;align-items:center}
+.jarbox svg{width:120px;height:150px}
+.goals{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+.pill{border:1.5px solid var(--bur);background:transparent;color:var(--bur);border-radius:999px;padding:6px 12px;min-height:36px;cursor:pointer;font-size:14px}
+.pill[aria-pressed=true]{background:var(--bur);color:var(--pink)}
+.big{font-family:Fraunces,serif;font-size:clamp(30px,7vw,40px);line-height:1;white-space:nowrap}
+.big span{font-size:.5em;color:var(--brown)}
+/* water */
+.glasses{display:flex;gap:12px;justify-content:center;margin:6px 0 12px}
+.glass{background:none;border:0;padding:0;cursor:pointer;width:64px}
+.glass svg{width:64px;height:84px;display:block}
+.glass span{display:block;text-align:center;font-size:12px;color:var(--brown)}
+/* timer */
+.timer{display:grid;grid-template-columns:150px 1fr;gap:18px;align-items:center}
+.timer svg{width:150px;height:150px}
+.tt{font-family:Fraunces,serif;font-size:34px;fill:var(--bur);font-variant-numeric:tabular-nums}
+/* habits */
+.hab{width:100%;border-collapse:collapse}
+.hab th{font-size:12px;font-weight:500;color:var(--brown);padding:0 0 6px}
+.hab td{padding:5px 0;text-align:center}
+.hab td:first-child{text-align:left;font-weight:500;padding-right:8px}
+.dot{width:30px;height:30px;border-radius:50%;border:1.5px solid var(--bur);background:#fff;cursor:pointer;padding:0}
+.dot.on{background:var(--bur)}
+.dot.today{box-shadow:0 0 0 3px var(--pink2)}
+.hab th.today{color:var(--bur);font-weight:700}
+/* weight */
+.track{position:relative;height:22px;border-radius:999px;background:var(--pink);border:1.5px solid var(--bur);overflow:hidden;margin:14px 0 6px}
+.fill{position:absolute;inset:0 auto 0 0;background:var(--bur);border-radius:999px;transition:width .6s}
+.ends{display:flex;justify-content:space-between;font-size:13px;color:var(--brown)}
+.log{margin:12px 0 0;padding:0;list-style:none;font-size:14px;color:var(--brown)}
+.log li{display:flex;justify-content:space-between;border-top:1px solid var(--line);padding:5px 0}
+@media(max-width:400px){.jarbox{grid-template-columns:90px 1fr}.jarbox svg{width:90px;height:115px}.timer{grid-template-columns:1fr;justify-items:center}}
+@media(prefers-reduced-motion:reduce){.fill{transition:none}}
+</style>
+</head><body>
+
+<div class="wrap">
+  <div class="intro">
+    <h1>Life Planner widgets</h1>
+    <p>Eight little widgets for Laura's Life Planner. Each one is embedded on its own in Notion; taps are remembered on the device you use.</p>
+  </div>
+  <div class="grid">
+
+  <section class="w greet" id="w-greeting">
+    <div class="tab"><h2>Today</h2><small>Much Wenlock</small></div>
+    <div class="body">
+      <div class="disp" id="g-hi">Good evening, Laura</div>
+      <div class="meta">
+        <div><div class="clock" id="g-clock">7:00</div><div id="g-date" style="color:var(--brown);margin-top:6px">Tuesday 1 December</div></div>
+        <div class="wx" id="g-wx" hidden><b id="g-temp">6°</b><div id="g-cond">Cloudy</div><div class="muted" id="g-hl"></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="w" id="w-countdowns">
+    <div class="tab"><h2>Counting down</h2><small>days to go</small></div>
+    <div class="body cd" id="cd"></div>
+  </section>
+
+  <section class="w" id="w-affirmation">
+    <div class="aff">
+      <div class="muted" id="a-day">Today's affirmation</div>
+      <q id="a-text" style="margin-top:10px">I am allowed to go at my own pace.</q>
+      <div class="row"><span class="muted">Read it slowly, twice.</span><button class="btn sm" id="a-next">Another</button></div>
+    </div>
+  </section>
+
+  <section class="w" id="w-savings">
+    <div class="tab"><h2>Savings jar</h2><small id="s-sub">this month</small></div>
+    <div class="body">
+      <div class="goals" id="s-goals"></div>
+      <div class="jarbox">
+        <svg viewBox="0 0 120 150" aria-hidden="true">
+          <defs><clipPath id="jc"><path d="M22 40 Q14 46 14 60 V128 Q14 142 28 142 H92 Q106 142 106 128 V60 Q106 46 98 40 Z"/></clipPath></defs>
+          <rect x="30" y="18" width="60" height="16" rx="4" fill="#5F3919"/>
+          <rect x="26" y="32" width="68" height="9" rx="3" fill="#340505"/>
+          <g clip-path="url(#jc)"><rect id="s-liq" x="0" y="142" width="120" height="0" fill="#340505"/><rect id="s-top" x="0" y="142" width="120" height="5" fill="#5a1414"/></g>
+          <path d="M22 40 Q14 46 14 60 V128 Q14 142 28 142 H92 Q106 142 106 128 V60 Q106 46 98 40 Z" fill="none" stroke="#340505" stroke-width="3"/>
+          <path d="M24 64 V120" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".6"/>
+        </svg>
+        <div>
+          <div class="big" id="s-amt">£0 <span>of £2,000</span></div>
+          <div class="muted" id="s-left" style="margin:6px 0 10px">£2,000 to go</div>
+          <form class="row" id="s-form"><label for="s-in" class="muted">Add £</label><input type="number" id="s-in" inputmode="decimal" step="0.01" placeholder="25"><button class="btn sm">Add</button></form>
+          <div class="row" style="margin-top:8px"><button class="linkish" id="s-undo" type="button">Undo last</button><button class="linkish" id="s-reset" type="button">Empty jar</button></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="w" id="w-water">
+    <div class="tab"><h2>Water</h2><small id="wa-sub">0 of 1 litre</small></div>
+    <div class="body">
+      <div class="glasses" id="wa-g"></div>
+      <div class="row" style="justify-content:space-between"><span class="muted" id="wa-msg">Tap a glass each time you finish 250ml.</span><button class="linkish" id="wa-reset">Reset today</button></div>
+    </div>
+  </section>
+
+  <section class="w" id="w-focus">
+    <div class="tab"><h2>Focus timer</h2><small id="f-sub">sprint</small></div>
+    <div class="body timer">
+      <svg viewBox="0 0 150 150" aria-hidden="true">
+        <circle cx="75" cy="75" r="64" fill="#FFEDF5" stroke="#f7d6e4" stroke-width="10"/>
+        <circle id="f-ring" cx="75" cy="75" r="64" fill="none" stroke="#340505" stroke-width="10" stroke-linecap="round" transform="rotate(-90 75 75)" stroke-dasharray="402.1" stroke-dashoffset="0"/>
+        <text x="75" y="84" text-anchor="middle" class="tt" id="f-time">25:00</text>
+      </svg>
+      <div>
+        <div class="goals" id="f-modes"></div>
+        <div class="row"><button class="btn" id="f-go">Start</button><button class="btn ghost" id="f-reset">Reset</button></div>
+        <div class="muted" id="f-done" style="margin-top:10px">Sprints done today: 0</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="w" id="w-habits">
+    <div class="tab"><h2>Little habits</h2><small>this week</small></div>
+    <div class="body">
+      <table class="hab"><thead><tr id="h-head"></tr></thead><tbody id="h-body"></tbody></table>
+      <div class="muted" id="h-msg" style="margin-top:8px">Tap a dot when it's done. Missed days are fine.</div>
+    </div>
+  </section>
+
+  <section class="w" id="w-weight">
+    <div class="tab"><h2>Weight journey</h2><small>11st to 10st</small></div>
+    <div class="body">
+      <div class="big" id="wt-now">11st 0lb <span>now</span></div>
+      <div class="track"><div class="fill" id="wt-fill" style="width:0%"></div></div>
+      <div class="ends"><span>11st</span><span id="wt-pct">0% of the way</span><span>10st</span></div>
+      <form class="row" id="wt-form" style="margin-top:12px"><input type="number" id="wt-st" inputmode="numeric" min="6" max="20" placeholder="st" aria-label="Stone" style="width:4.5em"><input type="number" id="wt-lb" inputmode="decimal" min="0" max="13.9" step="0.1" placeholder="lb" aria-label="Pounds" style="width:4.5em"><button class="btn sm">Log</button></form>
+      <ul class="log" id="wt-log"></ul>
+    </div>
+  </section>
+
+  </div>
+</div>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const store={get(k,d){try{const v=localStorage.getItem('lp-'+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem('lp-'+k,JSON.stringify(v))}catch(e){}}};
+const pad=n=>String(n).padStart(2,'0');
+const dkey=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const today=()=>dkey(new Date());
+const gbp=n=>'£'+n.toLocaleString('en-GB',{maximumFractionDigits:n%1?2:0,minimumFractionDigits:n%1?2:0});
+
+/* single-widget mode for Notion embeds: #greeting, #countdowns ... */
+function route(){const h=location.hash.slice(1);const el=h&&$('w-'+h);document.body.classList.toggle('single',!!el);document.querySelectorAll('.w').forEach(w=>w.classList.toggle('on',w===el))}
+route();addEventListener('hashchange',route);
+
+/* greeting */
+function tick(){const n=new Date(),h=n.getHours();
+  $('g-hi').textContent=(h<5?'Good night':h<12?'Good morning':h<17?'Good afternoon':h<22?'Good evening':'Good night')+', Laura';
+  $('g-clock').textContent=n.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'});
+  $('g-date').textContent=n.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'});}
+tick();setInterval(tick,15000);
+const WX={0:'Clear',1:'Mostly clear',2:'Partly cloudy',3:'Cloudy',45:'Foggy',48:'Frosty fog',51:'Light drizzle',53:'Drizzle',55:'Heavy drizzle',61:'Light rain',63:'Rain',65:'Heavy rain',66:'Freezing rain',67:'Freezing rain',71:'Light snow',73:'Snow',75:'Heavy snow',77:'Snow grains',80:'Showers',81:'Showers',82:'Heavy showers',85:'Snow showers',86:'Snow showers',95:'Thunder',96:'Thunder and hail',99:'Thunder and hail'};
+function wx(){fetch('https://api.open-meteo.com/v1/forecast?latitude=52.597&longitude=-2.557&current=temperature_2m,weather_code&daily=temperature_2m_max,temperature_2m_min&timezone=Europe%2FLondon&forecast_days=1').then(r=>r.json()).then(d=>{
+  $('g-temp').textContent=Math.round(d.current.temperature_2m)+'°';$('g-cond').textContent=WX[d.current.weather_code]||'';
+  $('g-hl').textContent='High '+Math.round(d.daily.temperature_2m_max[0])+'° · Low '+Math.round(d.daily.temperature_2m_min[0])+'°';$('g-wx').hidden=false}).catch(()=>{$('g-wx').hidden=true})}
+wx();setInterval(wx,30*60000);
+
+/* countdowns */
+const cds=[{k:'boxing',name:'Boxing Day',fixed:'2026-12-26',note:'12 for the buffet'},{k:'away',name:'Weekend away',note:'£800 trip',def:'2027-01-16'},{k:'summer',name:'Summer holiday',note:'with the kids'}];
+function drawCd(){const t=new Date(today());$('cd').innerHTML=cds.map(c=>{const date=c.fixed||store.get('cd-'+c.k,c.def||'');
+  if(!date)return `<div class="cdi"><div class="n">?<small>days</small></div><b>${c.name}</b><div class="d"><label for="cd-${c.k}">Pick a date</label><input type="date" id="cd-${c.k}" data-k="${c.k}"></div></div>`;
+  const days=Math.round((new Date(date)-t)/864e5),nice=new Date(date).toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short',year:'numeric'});
+  const n=days>0?days:days===0?'Today':'Done';
+  return `<div class="cdi"><div class="n">${n}${days>0?`<small>${days===1?'sleep':'days'}</small>`:''}</div><b>${c.name}</b><div class="d">${nice} · ${c.note}${c.fixed?'':` <button class="linkish" data-clear="${c.k}">change</button>`}</div></div>`}).join('')}
+$('cd').addEventListener('change',e=>{const k=e.target.dataset.k;if(k&&e.target.value){store.set('cd-'+k,e.target.value);drawCd()}});
+$('cd').addEventListener('click',e=>{const k=e.target.dataset.clear;if(k){store.set('cd-'+k,'');drawCd()}});
+drawCd();
+
+/* affirmation */
+const AFF=['I am allowed to go at my own pace.','My best today is enough.','I am building a life that feels like mine.','Small steps still move me forward.','I trust myself to work this out.','I can rest without earning it.','My brain works differently, and that is a strength.','I am proud of how far I have come.','I make room for calm in my day.','I deserve the good things coming my way.','I can start again at any moment.','I am becoming more confident every day.','My home is full of love.','I choose progress over perfection.','I am good at what I do, and I charge for it.','I let today be simple.','I am kind to my body and it is kind to me.','Money flows to me through work I enjoy.','I do not have to do it all today.','I am safe, I am loved, I am enough.','I celebrate the little wins.','I am the calm in my own story.','I give myself the care I give everyone else.','I am allowed to take up space.','Each day I show up, and that counts.','I let go of what I cannot control.','I am creative, capable and resourceful.','I finish my day with gratitude.','Good things are growing in my life.','I am exactly where I need to be.','Tomorrow is a fresh page.'];
+const now=new Date(),doy=Math.floor((now-new Date(now.getFullYear(),0,0))/864e5);let ai=doy%AFF.length;
+const showAff=()=>{$('a-text').textContent=AFF[ai]};showAff();
+$('a-day').textContent='Affirmation for '+now.toLocaleDateString('en-GB',{weekday:'long'});
+$('a-next').onclick=()=>{ai=(ai+1)%AFF.length;showAff()};
+
+/* savings */
+const month=()=>today().slice(0,7);
+const GOALS=[{k:'income',label:'£2,000 a month',target:2000,monthly:true},{k:'away',label:'Weekend away',target:800},{k:'summer',label:'Summer holiday',target:5000}];
+let gsel=store.get('s-sel','income');
+const gkey=g=>'s-'+g.k+(g.monthly?'-'+month():'');
+function drawSav(){const g=GOALS.find(x=>x.k===gsel)||GOALS[0],list=store.get(gkey(g),[]),sum=list.reduce((a,b)=>a+b,0),p=Math.min(1,sum/g.target);
+  $('s-goals').innerHTML=GOALS.map(x=>`<button class="pill" data-g="${x.k}" aria-pressed="${x.k===g.k}">${x.label}</button>`).join('');
+  $('s-amt').innerHTML=gbp(sum)+` <span>of ${gbp(g.target)}</span>`;
+  $('s-left').textContent=sum>=g.target?'Goal reached. Well done you.':gbp(+(g.target-sum).toFixed(2))+' to go · '+Math.round(p*100)+'%';
+  $('s-sub').textContent=g.monthly?new Date().toLocaleDateString('en-GB',{month:'long'})+' income':'savings';
+  const h=100*p;$('s-liq').setAttribute('y',142-h);$('s-liq').setAttribute('height',h);$('s-top').setAttribute('y',142-h);$('s-top').setAttribute('height',p?5:0)}
+$('s-goals').onclick=e=>{const k=e.target.dataset.g;if(k){gsel=k;store.set('s-sel',k);drawSav()}};
+$('s-form').onsubmit=e=>{e.preventDefault();const v=parseFloat($('s-in').value);if(!(v>0))return;const g=GOALS.find(x=>x.k===gsel),k=gkey(g),l=store.get(k,[]);l.push(Math.round(v*100)/100);store.set(k,l);$('s-in').value='';drawSav()};
+$('s-undo').onclick=()=>{const g=GOALS.find(x=>x.k===gsel),k=gkey(g),l=store.get(k,[]);l.pop();store.set(k,l);drawSav()};
+let resetArm=0;$('s-reset').onclick=e=>{if(!resetArm){resetArm=1;e.target.textContent='Tap again to empty';setTimeout(()=>{resetArm=0;e.target.textContent='Empty jar'},3000);return}
+  const g=GOALS.find(x=>x.k===gsel);store.set(gkey(g),[]);resetArm=0;e.target.textContent='Empty jar';drawSav()};
+drawSav();
+
+/* water: 4 x 250ml */
+const glassSvg=on=>`<svg viewBox="0 0 64 84"><defs><clipPath id="gc${on?1:0}"><path d="M10 6 L54 6 L48 78 L16 78 Z"/></clipPath></defs>${on?`<g clip-path="url(#gc1)"><rect x="0" y="22" width="64" height="62" fill="#340505"/><rect x="0" y="22" width="64" height="4" fill="#5a1414"/></g>`:''}<path d="M10 6 L54 6 L48 78 L16 78 Z" fill="none" stroke="#340505" stroke-width="3" stroke-linejoin="round"/><path d="M17 14 L20 66" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity="${on?.5:0}"/></svg>`;
+function drawWater(){const n=store.get('water-'+today(),0);
+  $('wa-g').innerHTML=[0,1,2,3].map(i=>`<button class="glass" data-i="${i}" aria-label="Glass ${i+1}${i<n?' done':''}">${glassSvg(i<n)}<span>${(i+1)*250}ml</span></button>`).join('');
+  $('wa-sub').textContent=(n*0.25).toString().replace(/^0$/,'0')+(n===4?' litre':' of 1 litre');
+  $('wa-msg').textContent=n>=4?'1 litre done. Lovely.':'Tap a glass each time you finish 250ml.'}
+$('wa-g').onclick=e=>{const b=e.target.closest('.glass');if(!b)return;const i=+b.dataset.i,n=store.get('water-'+today(),0);store.set('water-'+today(),i<n&&i===n-1?n-1:i+1);drawWater()};
+$('wa-reset').onclick=()=>{store.set('water-'+today(),0);drawWater()};
+drawWater();setInterval(drawWater,60000);
+
+/* focus timer */
+const MODES=[{l:'Focus 25',m:25},{l:'Short 15',m:15},{l:'Break 5',m:5}];
+let mode=0,left=MODES[0].m*60,end=0,timer=0,ac=null;
+const fmt=s=>pad(Math.floor(s/60))+':'+pad(s%60);
+function drawF(){$('f-time').textContent=fmt(Math.max(0,Math.ceil(left)));$('f-ring').setAttribute('stroke-dashoffset',402.1*(1-left/(MODES[mode].m*60)));
+  $('f-modes').innerHTML=MODES.map((x,i)=>`<button class="pill" data-m="${i}" aria-pressed="${i===mode}">${x.l}</button>`).join('');
+  $('f-go').textContent=timer?'Pause':left<MODES[mode].m*60?'Resume':'Start';$('f-sub').textContent=mode===2?'breathe':'sprint';
+  $('f-done').textContent='Sprints done today: '+store.get('sprints-'+today(),0)}
+function chime(){try{if(!ac)return;[0,.35].forEach((t,i)=>{const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=i?784:659;o.connect(g);g.connect(ac.destination);g.gain.setValueAtTime(.0001,ac.currentTime+t);g.gain.exponentialRampToValueAtTime(.25,ac.currentTime+t+.02);g.gain.exponentialRampToValueAtTime(.0001,ac.currentTime+t+.9);o.start(ac.currentTime+t);o.stop(ac.currentTime+t+1)})}catch(e){}}
+function stop(){clearInterval(timer);timer=0}
+$('f-go').onclick=()=>{try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();ac.resume()}catch(e){}
+  if(timer){stop();drawF();return}
+  end=Date.now()+left*1000;timer=setInterval(()=>{left=(end-Date.now())/1000;if(left<=0){stop();left=0;chime();if(mode!==2)store.set('sprints-'+today(),store.get('sprints-'+today(),0)+1);drawF();setTimeout(()=>{left=MODES[mode].m*60;drawF()},4000);return}drawF()},250);drawF()};
+$('f-reset').onclick=()=>{stop();left=MODES[mode].m*60;drawF()};
+$('f-modes').onclick=e=>{const m=e.target.dataset.m;if(m==null)return;stop();mode=+m;left=MODES[mode].m*60;drawF()};
+drawF();
+
+/* habits: last 7 days */
+const HAB=['Workout','Skincare','Supplements'];
+function week(){const a=[];for(let i=6;i>=0;i--){const d=new Date();d.setDate(d.getDate()-i);a.push(d)}return a}
+function drawH(){const w=week(),t=today(),data=store.get('habits',{});
+  $('h-head').innerHTML='<th></th>'+w.map(d=>`<th class="${dkey(d)===t?'today':''}">${d.toLocaleDateString('en-GB',{weekday:'narrow'})}<br>${d.getDate()}</th>`).join('');
+  $('h-body').innerHTML=HAB.map(h=>`<tr><td>${h}</td>${w.map(d=>{const k=dkey(d),on=(data[k]||[]).includes(h);return `<td><button class="dot ${on?'on':''} ${k===t?'today':''}" data-d="${k}" data-h="${h}" aria-label="${h} ${d.toLocaleDateString('en-GB',{weekday:'long'})} ${on?'done':'not done'}"></button></td>`}).join('')}</tr>`).join('');
+  const total=w.reduce((a,d)=>a+((data[dkey(d)]||[]).length),0);
+  $('h-msg').textContent=total?total+(total===1?' little win':' little wins')+' this week. Missed days are fine.':"Tap a dot when it's done. Missed days are fine."}
+$('h-body').onclick=e=>{const b=e.target.closest('.dot');if(!b)return;const data=store.get('habits',{}),k=b.dataset.d,h=b.dataset.h,l=data[k]||[];
+  data[k]=l.includes(h)?l.filter(x=>x!==h):l.concat(h);
+  const keep=new Set(week().map(dkey));Object.keys(data).forEach(x=>{if(!keep.has(x)&&x<dkey(week()[0]))delete data[x]});store.set('habits',data);drawH()};
+drawH();
+
+/* weight: 154lb -> 140lb */
+const START=154,GOAL=140,stl=lb=>Math.floor(lb/14)+'st '+(Math.round((lb%14)*10)/10)+'lb';
+function drawW(){const log=store.get('weight',[]),cur=log.length?log[log.length-1].lb:START,p=Math.max(0,Math.min(1,(START-cur)/(START-GOAL)));
+  $('wt-now').innerHTML=stl(cur)+` <span>${log.length?'latest':'starting point'}</span>`;
+  $('wt-fill').style.width=(p*100)+'%';
+  $('wt-pct').textContent=cur<=GOAL?'Goal reached':Math.round(p*100)+'% · '+(Math.round((cur-GOAL)*10)/10)+'lb to go';
+  $('wt-log').innerHTML=log.slice(-4).reverse().map((e,i,a)=>`<li><span>${new Date(e.d).toLocaleDateString('en-GB',{day:'numeric',month:'short'})}</span><span>${stl(e.lb)}</span></li>`).join('')+(log.length?`<li><button class="linkish" id="wt-undo" type="button">Remove last entry</button><span></span></li>`:'')}
+$('wt-form').onsubmit=e=>{e.preventDefault();const st=parseFloat($('wt-st').value)||0,lb=parseFloat($('wt-lb').value)||0,tot=st*14+lb;if(tot<70||tot>300)return;
+  const log=store.get('weight',[]);log.push({d:today(),lb:Math.round(tot*10)/10});store.set('weight',log.slice(-60));$('wt-st').value='';$('wt-lb').value='';drawW()};
+$('wt-log').onclick=e=>{if(e.target.id==='wt-undo'){const l=store.get('weight',[]);l.pop();store.set('weight',l);drawW()}};
+drawW();
+}
+</script>
+</body></html>
