@@ -378,10 +378,10 @@ function wx(){fetch('https://api.open-meteo.com/v1/forecast?latitude=52.597&long
 wx();setInterval(wx,30*60000);
 
 /* countdowns */
-const cds=[{k:'boxing',name:'Boxing Day',fixed:'2026-12-26',note:'12 for the buffet'},{k:'away',name:'Weekend away',note:'£800 trip',def:'2027-01-16'},{k:'summer',name:'Summer holiday',note:'with the kids'}];
+const cds=[{k:'boxing',name:'Boxing Day',fixed:'2026-12-26',note:'12 for the buffet'},{k:'away',name:'Weekend away',note:'£800 trip',fixed:'2027-04-01',label:'April 2027'},{k:'summer',name:'Summer holiday',note:'with the kids'}];
 function drawCd(){const t=new Date(today());$('cd').innerHTML=cds.map(c=>{const date=c.fixed||store.get('cd-'+c.k,c.def||'');
   if(!date)return `<div class="cdi"><div class="n">?<small>days</small></div><b>${c.name}</b><div class="d"><label for="cd-${c.k}">Pick a date</label><input type="date" id="cd-${c.k}" data-k="${c.k}"></div></div>`;
-  const days=Math.round((new Date(date)-t)/864e5),nice=new Date(date).toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short',year:'numeric'});
+  const days=Math.round((new Date(date)-t)/864e5),nice=c.label||new Date(date).toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short',year:'numeric'});
   const n=days>0?days:days===0?'Today':'Done';
   return `<div class="cdi"><div class="n">${n}${days>0?`<small>${days===1?'sleep':'days'}</small>`:''}</div><b>${c.name}</b><div class="d">${nice} · ${c.note}${c.fixed?'':` <button class="linkish" data-clear="${c.k}">change</button>`}</div></div>`}).join('')}
 $('cd').addEventListener('change',e=>{const k=e.target.dataset.k;if(k&&e.target.value){store.set('cd-'+k,e.target.value);drawCd()}});
